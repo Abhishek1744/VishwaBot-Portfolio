@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    background: #ffffff;
+    color: #222;
+}
+
+/* ================= Sidebar ================= */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    padding: 30px;
+    border-right: 1px solid #eee;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #fff;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 18px 0;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar li:hover {
+    transform: translateX(5px);
+}
+
+.sidebar li.active {
+    font-weight: 700;
+}
+
+.contact {
+    position: absolute;
+    bottom: 30px;
+}
+
+.contact p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.socials span {
+    margin-right: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ================= Main ================= */
+.main {
+    margin-left: 240px;
+    padding: 60px;
+    position: relative;
+    width: calc(100% - 240px);
+}
+
+/* ================= Hero ================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 70vh;
+}
+
+.image-box {
+    position: relative;
+    width: 320px;
+}
+
+.bg-shape {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #f9d44a;
+    border-radius: 40% 40% 50% 50%;
+    z-index: 1;
+}
+
+.image-box img {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* ================= Intro ================= */
+.intro {
+    text-align: right;
+}
+
+.role {
+    letter-spacing: 3px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.intro h1 {
+    font-size: 80px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* ================= Services ================= */
+.services {
+    display: flex;
+    gap: 50px;
+    margin-top: 80px;
+}
+
+.service {
+    max-width: 260px;
+}
+
+.service span {
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.service h3 {
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+.service p {
+    font-size: 14px;
+    opacity: 0.7;
+    line-height: 1.6;
+}
+
+/* ================= Button ================= */
+.work-btn {
+    position: absolute;
+    right: 60px;
+    bottom: 40px;
+    background: #000;
+    color: #fff;
+    padding: 18px 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.work-btn:hover {
+    background: #333;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .intro {
+        text-align: center;
+    }
+
+    .intro h1 {
+        font-size: 60px;
+    }
+
+    .services {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .work-btn {
+        position: static;
+        margin-top: 40px;
+    }
+}
+
+/* ================= PRINT A4 PROFESSIONAL PORTFOLIO ================= */
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+        display: block;
+    }
+
+    /* Hide non-print elements */
+    .sidebar,
+    .work-btn {
+        display: none !important;
+    }
+
+    /* Main container fits A4 */
+    .main {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    /* Hero section compact */
+    .hero {
+        min-height: auto;
+        margin-bottom: 20px;
+    }
+
+    .image-box {
+        width: 180px;
+    }
+
+    .bg-shape {
+        background: #e0e0e0;
+    }
+
+    .intro h1 {
+        font-size: 44px;
+        line-height: 1.1;
+    }
+
+    .role {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    /* Services adjusted for A4 */
+    .services {
+        margin-top: 30px;
+        gap: 20px;
+    }
+
+    .service {
+        max-width: 100%;
+    }
+
+    .service h3 {
+        font-size: 16px;
+    }
+
+    .service p {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    /* Avoid page breaks */
+    section {
+        page-break-inside: avoid;
+    }
+}
